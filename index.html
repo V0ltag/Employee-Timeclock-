@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Clock System</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 80px; background: #f9f9f9; }
+    input, button { padding: 10px; margin: 8px; font-size: 16px; border-radius: 5px; }
+    button { cursor: pointer; width: 120px; }
+    .clockin { background: #4CAF50; color: white; }
+    .clockout { background: #f44336; color: white; }
+    .message { margin-top: 20px; padding: 10px; border-radius: 6px; width: 60%; margin-left: auto; margin-right: auto; }
+    .success { background-color: #d4edda; color: #155724; }
+    .warning { background-color: #fff3cd; color: #856404; }
+    .error { background-color: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <h2>Employee Clock In / Out</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <input type="text" name="name" placeholder="Enter your name" required><br>
+    <button class="clockin" type="submit" name="action" value="clock_in">Clock In</button>
+    <button class="clockout" type="submit" name="action" value="clock_out">Clock Out</button>
+  </form>
+
+  <p style="margin-top:30px;color:#777;">System resets daily at midnight.</p>
+</body>
+</html>
